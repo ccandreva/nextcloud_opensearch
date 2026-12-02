@@ -9,7 +9,7 @@ cert_dir=$(HOME)/.nextcloud/certificates
 github_account=nextcloud
 release_account=nextcloud-releases
 branch=master
-version=31.0.0-dev.0
+version=34.0.0-dev.2
 since_tag=
 
 all: appstore
@@ -99,6 +99,12 @@ appstore: clean composer
 	--exclude=/.scrutinizer.yml \
 	--exclude=/.travis.yml \
 	--exclude=/Makefile \
+        --exclude=/screenshots \
+        --exclude=/nbproject \
+        --exclude=/AGENTS.md \
+        --exclude=/scoper.inc.php \
+        --exclude=/lib-vendor-organizer.php \
+        --exclude=/phpunit.xml \
 	./ $(sign_dir)/$(package_name)
 	tar -czf $(build_dir)/$(package_name).tar.gz \
 		-C $(sign_dir) $(package_name)
