@@ -29,7 +29,6 @@ declare(strict_types=1);
 
 namespace OCA\FullTextSearch_OpenSearch\Controller;
 
-use Exception;
 use OCA\FullTextSearch_OpenSearch\AppInfo\Application;
 use OCA\FullTextSearch_OpenSearch\Service\ConfigService;
 use OCP\AppFramework\Controller;
@@ -67,7 +66,7 @@ class SettingsController extends Controller {
      * @return DataResponse The response object containing configuration data and an HTTP status code.
      */
 	final public function getSettingsAdmin(): DataResponse {
-		$data = $this->configService->getConfig();
+		$data = $this->configService->getAdminConfig();
 
 		return new DataResponse($data, Http::STATUS_OK);
 	}
@@ -80,7 +79,11 @@ class SettingsController extends Controller {
      */
 	final public function setSettingsAdmin(array $data): DataResponse {
 
-        $errors = $this->configService->checkConfig($data);
+		// Automatic saves contain only the changed field. Validate that patch so
+		// administrators can configure a fresh installation one field at a time.
+		// An omitted host must also stay omitted so stored credentials never need
+		// to make a browser round trip.
+		$errors = $this->configService->checkConfig($data);
 
         if (empty($errors)) {
             $this->configService->setConfig($data);

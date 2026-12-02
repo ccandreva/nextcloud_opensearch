@@ -4,3 +4,5 @@ build/
 vendor/
 lib/VendorPsr/
 /lib/Vendor/
+*~
+/nbproject/private/
